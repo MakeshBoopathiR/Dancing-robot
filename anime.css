@@ -1,0 +1,784 @@
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #d36f6f, #8b3b3b);
+  overflow-x: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  font-family: Arial, sans-serif;
+
+}
+#rain {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; /* very top */
+  overflow: visible;
+  background: transparent;
+}
+
+#rain::before {
+  content: "";
+  position: absolute;
+  top: -120px; /* start above the viewport */
+  left: 0;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(white, transparent);
+  opacity: 0.5;
+  animation: fall 0.8s linear infinite;
+  box-shadow:
+    10px 20px white,
+    30px 70px white,
+    50px 120px white,
+    70px 170px white,
+    90px 220px white,
+    110px 270px white,
+    130px 320px white,
+    150px 370px white,
+    170px 420px white,
+    190px 470px white,
+    210px 520px white,
+    230px 570px white,
+    250px 620px white,
+    270px 670px white,
+    290px 720px white,
+    310px 770px white,
+    330px 820px white,
+    350px 870px white;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(110vh); /* make sure it falls fully out of screen */
+  }
+}
+#rain1 {
+  pointer-events: none;
+  position:fixed;
+  top: 0;
+  left: 600px;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; /* very top */
+  overflow: visible;
+  background: transparent;
+}
+
+#rain1::before {
+  content: "";
+  position: absolute;
+  top: -120px; /* start above the viewport */
+  left: 0;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(white, transparent);
+  opacity: 0.5;
+  animation: fall 0.8s linear infinite;
+  box-shadow:
+    10px 20px white,
+    30px 70px white,
+    50px 120px white,
+    70px 170px white,
+    90px 220px white,
+    110px 270px white,
+    130px 320px white,
+    150px 370px white,
+    170px 420px white,
+    190px 470px white,
+    210px 520px white,
+    230px 570px white,
+    250px 620px white,
+    270px 670px white,
+    290px 720px white,
+    310px 770px white,
+    330px 820px white,
+    350px 870px white;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(110vh); /* make sure it falls fully out of screen */
+  }
+}
+#rain2 {
+  pointer-events: none;
+  position:fixed;
+  top: 0;
+  left: 1200px;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; /* very top */
+  overflow: visible;
+  background: transparent;
+}
+
+#rain2::before {
+  content: "";
+  position: absolute;
+  top: -120px; /* start above the viewport */
+  left: 0;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(white, transparent);
+  opacity: 0.5;
+  animation: fall 0.8s linear infinite;
+  box-shadow:
+    10px 20px white,
+    30px 70px white,
+    50px 120px white,
+    70px 170px white,
+    90px 220px white,
+    110px 270px white,
+    130px 320px white,
+    150px 370px white,
+    170px 420px white,
+    190px 470px white,
+    210px 520px white,
+    230px 570px white,
+    250px 620px white,
+    270px 670px white,
+    290px 720px white,
+    310px 770px white,
+    330px 820px white,
+    350px 870px white;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(110vh); /* make sure it falls fully out of screen */
+  }
+}
+
+.background-heart {
+  position: fixed;
+  top: 0%;
+  left: 50%;
+  width: 100px;
+  height: 90px;
+  background: red;
+  transform: rotate(-45deg);
+  opacity: 1;
+  z-index: 1;
+  margin: 50px auto;
+  box-shadow: #020202 ;
+}
+
+/* Top left circle */
+.background-heart::before,
+.background-heart::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 90px;
+  background: red;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.background-heart::before {
+  top: -50px;
+  left: 0;
+}
+
+.background-heart::after {
+  left: 50px;
+  top: 0;
+}
+
+#road {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px; /* height of road */
+  background: repeating-linear-gradient(
+    to right,
+    #000000,
+    #ffffff 20px,
+    #020202 20px,
+    #000000 40px
+  );
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+  z-index: 1; /* behind robots */
+}
+
+#road {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  background: repeating-linear-gradient(
+    to right,
+    #555555,
+    #555555 20px,
+    #666666 20px,
+    #666666 40px
+  );
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+  z-index: 1;
+  position: relative; /* make it relative for absolute children */
+}
+
+.rose-plant {
+  position: absolute;
+  bottom: 80px; /* just above the road */
+  width: 30px;
+  height: 60px;
+  background: linear-gradient(to top, green 60%, transparent 60%);
+  border-radius: 10px;
+  box-shadow: 0 0 5px green;
+align-content: space-between;
+margin-left: 100px;
+}
+#clouds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 150px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 5;
+}
+
+/* Simple cloud shape using circles */
+.cloud {
+  position: absolute;
+  left: -150px;  /* start off screen */
+  background: #fff;
+  border-radius: 50%;
+  width: 100px;
+  height: 50px;
+  box-shadow:
+    30px 10px 0 0 #fff,
+    50px 20px 0 0 #fff,
+    20px 20px 0 0 #fff;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.1));
+  animation: moveClouds 12s linear infinite;
+  animation-fill-mode: forwards;
+}
+
+/* Clouds move from left to right */
+@keyframes moveClouds {
+  0% {
+    transform: translateX(0);
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(120vw);
+    opacity: 0;
+  }
+}
+
+/* flower top */
+.rose-plant::before {
+  content: "";
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px darkred;
+}
+
+/* simple leaves */
+.rose-plant::after {
+  content: "";
+  position: absolute;
+  bottom: 30px;
+  left: 5px;
+  width: 8px;
+  height: 20px;
+  background: green;
+  border-radius: 50% 50% 50% 50% / 100% 100% 100% 100%;
+  box-shadow: 10px 0 0 green;
+}
+
+/* Container holding both robots side by side */
+#couple-container {
+  display: flex;
+  gap: 120px;
+  position: absolute;
+  bottom: 0;
+  left: -300px; /* start off-screen */
+  animation: walkCouple 12s linear infinite;
+}
+
+
+/* Male Robot styles */
+#robot {
+  width: 220px;
+  height: 900px;
+  animation: bodyBounce 2s infinite ease-in-out;
+}
+/* Male left hand and female right hand */
+#hand1, #f-hand2 {
+  transform-origin: top center;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-name: hugArms;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes hugArms {
+  0%, 20%, 80%, 100% {
+    transform: rotate(-30deg); /* normal swing */
+  }
+  40%, 60% {
+    transform: rotate(-90deg); /* arm around partner */
+  }
+}
+
+/* Male right hand and female left hand normal swing */
+#hand2, #f-hand1 {
+  transform-origin: top center;
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-name: normalSwing;
+}
+
+@keyframes normalSwing {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+
+/* Face */
+#face {
+  height: 200px;
+  width: 200px;
+  background-color: yellow;
+  border-radius: 50%;
+  box-shadow: 10px 3px 10px red;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Eyes */
+#eyes {
+  display: flex;
+  justify-content: space-around;
+  margin-top: -45px;
+}
+#eyes1, #eyes2 {
+  height: 40px;
+  width: 40px;
+  background-color: black;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+   margin-top: 50px;
+}
+#eyes1 {
+  animation: blink 3s infinite;
+}
+#iris1, #iris2 {
+  border-radius: 50%;
+  background-color: rgb(235, 231, 231);
+  height: 20px;
+  width: 20px;
+  margin-left: 30%;
+  animation: ir 2s infinite alternate;
+  position: absolute;
+  top: 10px;
+}
+#iris2 {
+  left: 8px;
+}
+#iris1 {
+  left: 8px;
+}
+
+/* Mouth and tongue */
+#mouth {
+  background-color: black;
+  border-radius: 0% 0% 90% 90%;
+  height: 30px;
+  width: 100px;
+  margin: 25% auto 0 auto;
+  position: relative;
+  margin-top: 60px;
+}
+#tongue {
+  background-color: rgb(247, 12, 12);
+  height: 50px;
+  width: 50px;
+  border-radius: 0% 0% 50% 50%;
+  margin: 40% 0 0 25%;
+  animation: tongueani 1.5s infinite alternate;
+  position: relative;
+}
+
+/* Body */
+#body {
+  background-color: yellow;
+  height: 400px;
+  width: 200px;
+  border-radius: 50%;
+  margin: 50px auto 0 auto;
+  box-shadow: 10px 10px 100px red;
+}
+
+/* Hands */
+#hand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -380px;
+  gap: 120px;
+}
+#hand1, #hand2 {
+  background-color: rgb(105, 20, 195);
+  height: 230px;
+  width: 40px;
+  border-radius: 100px;
+  box-shadow: 10px 10px 100px rgb(18, 9, 9);
+  transform-origin: top center;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+#hand1 {
+  margin-right: -60px;
+  animation-name: handSwingLeft;
+}
+#hand2 {
+  margin-left: 60px;
+  animation-name: handSwingRight;
+}
+
+/* Legs */
+#leg {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 100px;
+  gap: 80px;
+}
+#leg1, #leg2 {
+  background-color: rgb(105, 20, 195);
+  height: 230px;
+  width: 40px;
+  border-radius: 100px;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  transform-origin: top center;
+}
+#leg1 {
+  animation-name: legSwingRight;
+}
+#leg2 {
+  animation-name: legSwingLeft;
+}
+
+/* Animations for male robot */
+@keyframes handSwingLeft {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes handSwingRight {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+@keyframes legSwingLeft {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+@keyframes legSwingRight {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes bodyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes blink {
+  0%, 90% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes ir {
+  from { left: 8px; }
+  to { left: 16px; }
+}
+@keyframes tongueani {
+  from { height: 50px; margin-left: 25%; }
+  to { height: 80px; margin-left: 10%; }
+}
+
+/* -------- Female Robot -------- */
+
+#female-robot {
+  width: 220px;
+  height: 700px;
+  margin-bottom: 20px;
+  animation: bodyBounce2 2s infinite ease-in-out;
+}
+
+#f-face {
+  width: 200px;
+  height: 200px;
+  background: #f9d5d3;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 8px 5px 15px #e06e6e;
+  margin: 0 auto;
+}
+
+#f-eyes {
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  top: 65px;
+}
+
+.f-eye {
+  background: black;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: blink 4s infinite;
+  position: relative;
+}
+
+.f-iris {
+  background: #eee;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 10px auto;
+  animation: irisMove 3s infinite alternate;
+}
+f-lashes {
+  position: absolute;
+  top: 40px;
+  width: 200px;
+  height: 20px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    black 4px,
+    black 6px
+  );
+  border-radius: 10px;
+  opacity: 0.7;
+}
+
+#f-mouth {
+  width: 100px;
+  height: 30px;
+  background: #db4a58;
+  border-radius: 0 0 90% 90%;
+  margin: 40px auto 0 auto;
+  position: relative;
+  box-shadow: inset 0 -5px 10px #a32e36;
+  animation: mouthMove 2s infinite alternate;
+  margin-top: 100px;
+}
+
+#f-hair {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 220px;
+  height: 180px;
+  background: linear-gradient(135deg, #6b4c41, #3d2c1f);
+  border-radius: 50% 50% 40% 40% / 60% 60% 80% 80%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+#f-necklace {
+  width: 180px;
+  height: 20px;
+  background: gold;
+  border-radius: 40px;
+  margin: 20px auto 0 auto;
+  box-shadow: 0 0 15px gold;
+}
+
+#f-body {
+  width: 200px;
+  height: 380px;
+  background: #f2cbd0;
+  border-radius: 60% 60% 50% 50% / 100% 100% 90% 90%;
+  margin: 0 auto;
+  box-shadow: 10px 10px 50px #d97c82;
+  position: relative;
+  margin-top: 20px;
+}
+
+#f-hands {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -380px;
+  margin-left: 15px;
+  margin-right: 15px;
+  position: relative;
+  gap: 100px;
+}
+
+#f-hand1, #f-hand2 {
+  width: 40px;
+  height: 220px;
+  background: #bc8f8f;
+  border-radius: 100px;
+  box-shadow: 6px 6px 20px #9e6e6e;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  transform-origin: top center;
+}
+#f-hand1 {
+  animation-name: handWaveF1;
+}
+#f-hand2 {
+  animation-name: handWaveF2;
+}
+
+#f-legs {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 30px;
+  gap: 80px;
+}
+
+#f-leg1, #f-leg2 {
+  width: 40px;
+  height: 230px;
+  background: #bc8f8f;
+  border-radius: 100px;
+  box-shadow: 6px 6px 20px #9e6e6e;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  transform-origin: top center;
+}
+#f-leg1 {
+  animation-name: legWaveF1;
+}
+#f-leg2 {
+  animation-name: legWaveF2;
+}
+
+/* Female robot animations */
+@keyframes irisMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(8px); }
+}
+@keyframes mouthMove {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(1.2); }
+}
+@keyframes handWaveF1 {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes handWaveF2 {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+@keyframes legWaveF1 {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+@keyframes legWaveF2 {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes bodyBounce2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Walk couple animation (moves entire container) */
+@keyframes walkCouple {
+  0% {
+    left: -300px;
+  }
+  100% {
+    left: 120vw;
+  }
+}
+/* Rose style - small red circle with green stem */
+.rose {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  width: 40px;
+  height: 50px;
+  background: red;
+  border-radius: 50%;
+  box-shadow: 0 0 5px darkred;
+  transform: translate(-50%, -50%);
+  margin-bottom: -50px;
+}
+
+/* Stem of rose */
+.rose::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  background: green;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+#couple-container {
+  transform: scale(0.6); /* scale down to 60% size */
+  transform-origin: bottom left; /* anchor scaling at bottom left */
+}
+
+/* Letter style - small white rectangle with red heart */
+.letter {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  width: 60px;
+  height: 50px;
+  background: white;
+  border-radius: 3px;
+  box-shadow: 0 0 3px #aaa;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #ccc;
+}
+
+/* Red heart decoration on letter */
+.letter::after {
+  content: "❤";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  color: red;
+  user-select: none;
+}
